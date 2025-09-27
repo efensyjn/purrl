@@ -17,14 +17,18 @@
 
         src = ./src;
 
-        nativeBuildInputs = with pkgs; [ libgcc ];
+        nativeBuildInputs = with pkgs; [ libgcc pkg-config ];
 
-        buildInputs = with pkgs; [ ];
+        buildInputs = with pkgs; [ glfw libGL ];
 
         buildPhase = ''
           runHook preBuild
           
-          gcc -o purrl main.c
+          gcc -Iinclude \
+            main.c gl.c \
+            -o purrl \
+            $(pkg-config --cflags --libs glfw3) \
+            -lGL
 
           runHook postBuild
         '';
